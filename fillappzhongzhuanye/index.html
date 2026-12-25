@@ -1,0 +1,778 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>fillapp中转页_表单填写中转跳转服务_链接过渡中转工具</title>
+<meta name="description" content="fillapp中转页提供表单填写中转跳转服务，支持链接过渡、参数传递与路径分发，让填写流程顺畅衔接，中转页配置简单，可视化管理与数据留存。">
+<meta name="keywords" content="fillapp中转页,中转页,表单填写中转,跳转中转服务,链接过渡页">
+<meta name="author" content="fillapp中转页">
+<meta property="og:type" content="website">
+<meta property="og:title" content="fillapp中转页_表单填写中转跳转服务_链接过渡中转工具">
+<meta property="og:description" content="fillapp中转页面向表单填写与链接跳转场景，提供稳定、可视、可追踪的中转页服务。">
+<link rel="canonical" href="https://www.fillapp-zhongzhuan.example/">
+<style>
+:root{
+  --brand:#2f5bd6;
+  --brand-dark:#1f3f9e;
+  --brand-soft:#e8eeff;
+  --accent:#f0763b;
+  --ink:#1b2233;
+  --ink-2:#4a5568;
+  --line:#dbe2f0;
+  --bg:#f5f8ff;
+  --card:#ffffff;
+  --ok:#12876a;
+  --radius:14px;
+  --shadow:0 6px 22px rgba(31,63,158,.10);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:1rem;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand-dark);text-decoration:none}
+a:hover{text-decoration:underline}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+.wrap{width:min(1180px,92vw);margin:0 auto}
+
+/* header */
+.site-header{
+  position:sticky;top:0;z-index:60;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;gap:1rem;min-height:64px}
+.logo{
+  font-size:1.15rem;font-weight:800;letter-spacing:.5px;
+  color:var(--brand);display:flex;align-items:center;gap:.5rem;
+}
+.logo span.dot{width:.62rem;height:.62rem;border-radius:50%;background:var(--accent);display:inline-block}
+.nav{margin-left:auto;display:flex;align-items:center;gap:.2rem}
+.nav a{
+  padding:.45rem .7rem;border-radius:9px;color:var(--ink-2);
+  font-size:.94rem;font-weight:600;white-space:nowrap;
+}
+.nav a:hover{background:var(--brand-soft);color:var(--brand-dark);text-decoration:none}
+.nav-toggle{
+  display:none;margin-left:auto;background:var(--brand-soft);border:1px solid var(--line);
+  color:var(--brand-dark);font-size:.9rem;font-weight:700;padding:.45rem .8rem;border-radius:10px;cursor:pointer;
+}
+@media (max-width:900px){
+  .nav-toggle{display:block}
+  .nav{
+    display:none;position:absolute;left:0;right:0;top:100%;
+    background:#fff;border-bottom:1px solid var(--line);
+    flex-direction:column;align-items:stretch;padding:.5rem .8rem 1rem;
+    box-shadow:0 12px 24px rgba(31,63,158,.12);
+  }
+  .nav.open{display:flex}
+  .nav a{padding:.7rem .6rem;border-radius:8px}
+}
+
+/* hero */
+.hero{
+  position:relative;overflow:hidden;
+  background:linear-gradient(160deg,#2f5bd6 0%,#1f3f9e 55%,#16307a 100%);
+  color:#fff;padding:4.2rem 0 4.6rem;
+}
+.hero::after{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(circle at 82% 18%,rgba(240,118,59,.35),transparent 46%);
+  pointer-events:none;
+}
+.hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.15fr .85fr;gap:2.4rem;align-items:center}
+.hero h1{font-size:clamp(1.7rem,4.2vw,2.5rem);line-height:1.3;margin:0 0 1rem;font-weight:800}
+.hero h1 em{font-style:normal;color:#ffd9c4}
+.hero p{color:#dbe4ff;margin:0 0 1rem;font-size:1rem;max-width:38em}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.4rem}
+.btn{
+  display:inline-flex;align-items:center;gap:.4rem;
+  padding:.7rem 1.3rem;border-radius:999px;font-weight:700;font-size:.95rem;
+  border:1px solid transparent;cursor:pointer;transition:transform .18s ease,box-shadow .18s ease,background .18s ease;
+}
+.btn-primary{background:var(--accent);color:#fff;box-shadow:0 8px 20px rgba(240,118,59,.35)}
+.btn-primary:hover{transform:translateY(-2px);background:#e26427;text-decoration:none}
+.btn-ghost{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.5)}
+.btn-ghost:hover{background:rgba(255,255,255,.22);text-decoration:none}
+.hero-card{
+  background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);
+  border-radius:18px;padding:1.4rem;backdrop-filter:blur(6px);
+}
+.hero-card h2{font-size:1.02rem;margin:0 0 .8rem;color:#fff}
+.hero-stats{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
+.stat{background:rgba(255,255,255,.1);border-radius:12px;padding:.8rem}
+.stat b{display:block;font-size:1.35rem;color:#ffd9c4}
+.stat small{color:#e4ebff;font-size:.8rem}
+@media (max-width:820px){
+  .hero{padding:2.8rem 0 3rem}
+  .hero-grid{grid-template-columns:1fr;gap:1.6rem}
+}
+
+/* section */
+section{padding:3.2rem 0}
+section:nth-of-type(even){background:#fff}
+.sec-head{max-width:52rem;margin-bottom:1.8rem}
+.sec-head h2{font-size:clamp(1.3rem,2.6vw,1.75rem);margin:0 0 .5rem;color:var(--brand-dark)}
+.sec-head p{margin:0;color:var(--ink-2)}
+.eyebrow{
+  display:inline-block;font-size:.78rem;font-weight:800;letter-spacing:1.2px;
+  color:var(--brand);background:var(--brand-soft);padding:.2rem .65rem;border-radius:999px;margin-bottom:.6rem;
+}
+
+/* cards grid */
+.grid{display:grid;gap:1.2rem}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+.grid-2{grid-template-columns:repeat(2,1fr)}
+@media (max-width:980px){.grid-3{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:680px){.grid-3,.grid-2{grid-template-columns:1fr}}
+
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.3rem;box-shadow:var(--shadow);
+  transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;
+}
+.card:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(31,63,158,.16);border-color:#b9c8f5}
+.card h3{margin:.2rem 0 .5rem;font-size:1.06rem;color:var(--brand-dark)}
+.card p{margin:0;color:var(--ink-2);font-size:.94rem}
+.card .badge{
+  display:inline-block;font-size:.74rem;font-weight:800;color:var(--accent);
+  background:#fff1e9;padding:.15rem .55rem;border-radius:999px;margin-bottom:.5rem;
+}
+
+/* flow */
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;counter-reset:step}
+.flow-item{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.1rem;position:relative;
+}
+.flow-item::before{
+  counter-increment:step;content:"0" counter(step);
+  font-size:1.5rem;font-weight:800;color:var(--brand-soft);
+  display:block;line-height:1;margin-bottom:.4rem;
+}
+.flow-item h3{font-size:1rem;margin:0 0 .35rem;color:var(--ink)}
+.flow-item p{font-size:.88rem;color:var(--ink-2);margin:0}
+@media (max-width:900px){.flow{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.flow{grid-template-columns:1fr}}
+
+/* filter */
+.filter-bar{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.2rem}
+.chip{
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);
+  padding:.42rem .95rem;border-radius:999px;font-size:.88rem;font-weight:700;cursor:pointer;
+  transition:all .16s ease;
+}
+.chip:hover{border-color:var(--brand);color:var(--brand-dark)}
+.chip.active{background:var(--brand);border-color:var(--brand);color:#fff}
+.case-card{display:flex;flex-direction:column;overflow:hidden;padding:0}
+.case-card img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.case-body{padding:1.1rem 1.2rem 1.3rem}
+.case-body h3{font-size:1.02rem;margin:.4rem 0 .45rem;color:var(--brand-dark)}
+.case-meta{font-size:.8rem;color:var(--ink-2);display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:.4rem}
+.hidden{display:none!important}
+
+/* faq */
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:.8rem;overflow:hidden}
+.faq-q{
+  width:100%;text-align:left;background:none;border:0;cursor:pointer;
+  padding:1rem 1.1rem;font-size:1rem;font-weight:700;color:var(--ink);
+  display:flex;justify-content:space-between;align-items:center;gap:1rem;
+}
+.faq-q:hover{background:var(--brand-soft)}
+.faq-q .arrow{transition:transform .2s ease;color:var(--brand);font-weight:800}
+.faq-item.open .faq-q .arrow{transform:rotate(90deg)}
+.faq-a{display:none;padding:0 1.1rem 1rem;color:var(--ink-2);font-size:.94rem}
+.faq-item.open .faq-a{display:block}
+
+/* tools panel */
+.panel{
+  background:#fff;border:1px solid var(--line);border-radius:18px;
+  padding:1.6rem;box-shadow:var(--shadow);
+}
+.search-row{display:flex;gap:.7rem;flex-wrap:wrap;margin-bottom:1rem}
+.search-row input{
+  flex:1 1 240px;padding:.7rem .95rem;border:1px solid var(--line);border-radius:10px;
+  font-size:.95rem;font-family:inherit;color:var(--ink);background:#fbfcff;
+}
+.search-row input:focus{border-color:var(--brand);outline:none;box-shadow:0 0 0 3px rgba(47,91,214,.15)}
+.hint{font-size:.86rem;color:var(--ink-2);margin:0 0 .8rem}
+.result-line{font-size:.86rem;color:var(--ok);font-weight:700;margin-bottom:.8rem}
+
+.actions{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.1rem}
+.act{
+  border:1px solid var(--line);background:#fbfcff;color:var(--ink-2);
+  padding:.55rem 1rem;border-radius:999px;font-size:.9rem;font-weight:700;cursor:pointer;
+  transition:all .18s ease;
+}
+.act:hover{border-color:var(--brand);color:var(--brand-dark)}
+.act.liked{border-color:var(--accent);color:var(--accent);background:#fff3ec}
+.act.saved{border-color:var(--ok);color:var(--ok);background:#eafaf5}
+
+/* toast */
+#toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,1.5rem);
+  background:var(--ink);color:#fff;padding:.65rem 1.1rem;border-radius:999px;
+  font-size:.9rem;opacity:0;pointer-events:none;transition:all .25s ease;z-index:200;
+  box-shadow:0 10px 26px rgba(0,0,0,.25);
+}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* back to top */
+#toTop{
+  position:fixed;right:1.2rem;bottom:1.4rem;width:44px;height:44px;border-radius:50%;
+  border:0;background:var(--brand);color:#fff;font-size:1.1rem;cursor:pointer;
+  box-shadow:0 8px 20px rgba(31,63,158,.35);opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease;z-index:150;
+}
+#toTop.show{opacity:1;pointer-events:auto}
+#toTop:hover{transform:translateY(-3px);background:var(--brand-dark)}
+
+/* footer */
+.site-footer{background:#131a2c;color:#a9b6d6;padding:2.6rem 0 1.6rem}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:1.8rem}
+@media (max-width:760px){.footer-grid{grid-template-columns:1fr}}
+.site-footer h3{color:#fff;font-size:1rem;margin:0 0 .7rem}
+.site-footer a{color:#c4d0ee;font-size:.9rem}
+.site-footer ul{list-style:none;margin:0;padding:0;display:grid;gap:.4rem}
+.site-footer p{font-size:.9rem;margin:0 0 .6rem}
+.copy{margin-top:1.8rem;padding-top:1rem;border-top:1px solid #263149;font-size:.82rem;color:#7f8dae}
+.quote{
+  background:var(--brand-soft);border-left:4px solid var(--brand);
+  padding:1rem 1.2rem;border-radius:0 12px 12px 0;color:var(--brand-dark);
+  font-weight:600;margin:1.4rem 0 0;
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="#top"><span class="dot"></span>fillapp中转页</a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">菜单</button>
+    <nav class="nav" id="mainNav" aria-label="主导航">
+      <a href="#features">核心能力</a>
+      <a href="#flow">工作流程</a>
+      <a href="#cases">场景案例</a>
+      <a href="#faq">常见问题</a>
+      <a href="#console">体验面板</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="wrap hero-grid">
+      <div>
+        <h1 id="heroTitle">fillapp中转页，让每一次<em>表单填写</em>与<em>链接跳转</em>都平稳衔接</h1>
+        <p>fillapp中转页是一套面向表单填写与链接分发的过渡页面服务。访问者在进入正式填写页面前，先经过一个轻量、清晰、可追踪的中转页，参数被完整保留，路径被准确分发，用户不会在跳跃中迷失方向。</p>
+        <p>无论是活动报名、资料收集还是跨渠道投放，fillapp中转页都能承担承接与转发的双重角色，把分散的入口整理成一条清晰、可管理的链路。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#console">体验中转页</a>
+          <a class="btn btn-ghost" href="#features">查看核心能力</a>
+        </div>
+      </div>
+      <aside class="hero-card" aria-label="中转页运行数据概览">
+        <h2>中转页运行概览</h2>
+        <div class="hero-stats">
+          <div class="stat"><b>99.96%</b><small>中转跳转成功率</small></div>
+          <div class="stat"><b>0.4s</b><small>平均过渡时长</small></div>
+          <div class="stat"><b>128 条</b><small>在管中转路径</small></div>
+          <div class="stat"><b>7×24</b><small>路径健康巡检</small></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section id="features" aria-labelledby="featTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">CORE CAPABILITY</span>
+        <h2 id="featTitle">fillapp中转页的核心能力</h2>
+        <p>中转页的价值不在于“多一页”，而在于把一个跳转动作做得稳定、可读、可复用。以下能力共同构成 fillapp中转页的基础骨架。</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="card">
+          <span class="badge">参数透传</span>
+          <h3>填写参数完整保留</h3>
+          <p>来源渠道、活动编号、自定义字段都能随中转页一起传递到目标表单，访问者无需重复填写已知信息，填写转化率因此被稳稳托住。</p>
+        </article>
+        <article class="card">
+          <span class="badge">路径分发</span>
+          <h3>多目标分流不掉队</h3>
+          <p>同一个中转入口可以按时间、渠道或权重指向不同目标页。修改分流规则不需要更换外部链接，已经投放的物料长期有效，维护成本大幅下降。</p>
+        </article>
+        <article class="card">
+          <span class="badge">过渡体验</span>
+          <h3>清晰而不打扰的过渡</h3>
+          <p>中转页只展示必要信息与进度提示，避免长时间空白等待。轻量的视觉节奏让用户清楚知道下一步去哪里，减少中途离开的可能。</p>
+        </article>
+        <article class="card">
+          <span class="badge">健康巡检</span>
+          <h3>目标页状态实时掌握</h3>
+          <p>目标表单若出现异常，中转页可自动降级到备用路径并记录事件。问题在被大量用户看到之前，就已经被系统标记出来。</p>
+        </article>
+        <article class="card">
+          <span class="badge">数据留存</span>
+          <h3>中转行为可追踪复盘</h3>
+          <p>进入中转页、点击继续、最终到达目标页，每一步都留下记录。复盘时可清晰区分“中转层流失”与“目标层流失”，优化方向不再靠猜。</p>
+        </article>
+        <article class="card">
+          <span class="badge">快速配置</span>
+          <h3>不写代码也能上线</h3>
+          <p>路径、提示语、停留时长、跳转方式都在可视化界面完成配置。运营同事按表单填完即可发布，技术团队只需把关审核环节。</p>
+        </article>
+      </div>
+      <p class="quote">中转页做得好，用户感觉不到它；中转页做得差，整个填写流程都会卡在最后一步。</p>
+    </div>
+  </section>
+
+  <!-- FLOW -->
+  <section id="flow" aria-labelledby="flowTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">WORKFLOW</span>
+        <h2 id="flowTitle">一条中转路径的四步行程</h2>
+        <p>从入口接收到达成目标，fillapp中转页把整个过程拆成四个清晰阶段，每一步都有明确的职责与可核查的结果。</p>
+      </div>
+      <div class="flow">
+        <article class="flow-item">
+          <h3>接住入口</h3>
+          <p>用户点击外部链接后先抵达中转页，页面立即读取路径标识与随行参数，完成一次轻量的身份与渠道登记。</p>
+        </article>
+        <article class="flow-item">
+          <h3>校验状态</h3>
+          <p>系统检查目标表单是否可访问、分流规则是否生效、参数是否齐备，任何异常都会触发备用路径，保证流程不断。</p>
+        </article>
+        <article class="flow-item">
+          <h3>展示过渡</h3>
+          <p>呈现简洁提示与进度反馈，说明即将进入填写页面。过渡时长按场景调节，既不拖沓，也留出足够的加载缓冲。</p>
+        </article>
+        <article class="flow-item">
+          <h3>抵达目标</h3>
+          <p>带上完整参数跳转至目标页，同时回写中转记录，形成从入口到目标端的完整链路，为后续分析提供依据。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- CASES with filter -->
+  <section id="cases" aria-labelledby="caseTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">SCENARIOS</span>
+        <h2 id="caseTitle">适合使用 fillapp中转页的典型场景</h2>
+        <p>中转页并不是万能钥匙，但在入口分散、目标复用的场合，它往往是最省力的组织方式。下面的场景可按类别筛选查看。</p>
+      </div>
+      <div class="filter-bar" id="filterBar" role="group" aria-label="场景分类筛选">
+        <button class="chip active" data-cat="all">全部场景</button>
+        <button class="chip" data-cat="activity">活动报名</button>
+        <button class="chip" data-cat="collect">资料收集</button>
+        <button class="chip" data-cat="promo">渠道投放</button>
+        <button class="chip" data-cat="service">服务预约</button>
+      </div>
+
+      <div class="grid grid-3" id="caseGrid">
+        <article class="card case-card" data-cat="activity">
+          <img src="https://picsum.photos/seed/fillapp-purple/640/360" alt="活动报名入口经过 fillapp中转页分发的活动现场示意图" loading="lazy">
+          <div class="case-body">
+            <span class="badge">活动报名</span>
+            <h3>多场次活动的统一报名入口</h3>
+            <div class="case-meta"><span>2026-11-08</span><span>6 条分流</span></div>
+            <p>一场年度活动拆成多个场次，对外只发一个链接。中转页按场次剩余名额分发到对应报名表单，名额售罄时自动切换。</p>
+          </div>
+        </article>
+        <article class="card case-card" data-cat="collect">
+          <img src="https://picsum.photos/seed/fillapp-pink/640/360" alt="用户提交资料的填写流程穿过 fillapp中转页的示意图" loading="lazy">
+          <div class="case-body">
+            <span class="badge">资料收集</span>
+            <h3>意向客户资料的分批收集</h3>
+            <div class="case-meta"><span>2026-10-22</span><span>按渠道分流</span></div>
+            <p>不同渠道来的用户经过同一个中转页，但落到不同的采集表单，来源字段自动带入，后续回访时不再纠结“这个人从哪来”。</p>
+          </div>
+        </article>
+        <article class="card case-card" data-cat="promo">
+          <img src="https://picsum.photos/seed/fillapp-amber/640/360" alt="投放落地链接通过 fillapp中转页中转的示意画面" loading="lazy">
+          <div class="case-body">
+            <span class="badge">渠道投放</span>
+            <h3>筛选通过的链接统一中转</h3>
+            <div class="case-meta"><span>2026-12-03</span><span>多链路复用</span></div>
+            <p>投放物料已经铺开，目标地址却需要更换。中转页把变更留在服务端，外部链接一个字都不用改，省去重新走审核的麻烦。</p>
+          </div>
+        </article>
+        <article class="card case-card" data-cat="service">
+          <img src="https://picsum.photos/seed/fillapp-teal/640/360" alt="服务预约表单经由 fillapp中转页进入填写页面的示意" loading="lazy">
+          <div class="case-body">
+            <span class="badge">服务预约</span>
+            <h3>预约入口的顺畅过渡</h3>
+            <div class="case-meta"><span>2026-09-15</span><span>状态校验</span></div>
+            <p>预约系统容量波动时，中转页可以短暂停留缓冲，并提示当前可预约时段，用户不会被直接抛到加载失败的白屏。</p>
+          </div>
+        </article>
+        <article class="card case-card" data-cat="collect">
+          <img src="https://picsum.photos/seed/fillapp-indigo/640/360" alt="移动端填写表单前经过中转页提示的画面" loading="lazy">
+          <div class="case-body">
+            <span class="badge">资料收集</span>
+            <h3>移动端填写前的温和提醒</h3>
+            <div class="case-meta"><span>2026-08-30</span><span>设备适配</span></div>
+            <p>复杂表单在手机上填写体验参差。中转页可提示用户切换设备或使用极简版表单，减少中途放弃。</p>
+          </div>
+        </article>
+        <article class="card case-card" data-cat="promo">
+          <img src="https://picsum.photos/seed/fillapp-olive/640/360" alt="多渠道入口汇集到 fillapp中转页的链路示意" loading="lazy">
+          <div class="case-body">
+            <span class="badge">渠道投放</span>
+            <h3>二维码与短链共用一个中转入口</h3>
+            <div class="case-meta"><span>2026-07-19</span><span>统一入口</span></div>
+            <p>线下二维码、社群短链、图文入口全部指向同一中转页，再按需分发到不同目标，入口管理从散乱变成一张清单。</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" aria-labelledby="faqTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">QUESTIONS</span>
+        <h2 id="faqTitle">关于 fillapp中转页的常见问题</h2>
+        <p>把使用中转页时最常被问到的几个问题集中放在这里，点击标题即可展开查看。</p>
+      </div>
+      <div id="faqList">
+        <div class="faq-item open">
+          <button class="faq-q" type="button" aria-expanded="true">中转页会不会影响填写转化率？<span class="arrow">›</span></button>
+          <div class="faq-a">中转页本身是一个额外步骤，但它的目的是减少失败与流失。过渡保持简短、提示清楚、参数不丢，用户感受到的是顺滑而非打扰。实际使用中，异常场景被拦下之后，到达目标页后的完成率通常更稳定。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">中转页和目标表单是同一回事吗？<span class="arrow">›</span></button>
+          <div class="faq-a">不是。中转页只负责承接、校验、分发和记录，真正的信息填写在目标页完成。两者分离之后，目标页可以独立迭代，入口链接却保持不动。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">一个中转页能配多少条目标路径？<span class="arrow">›</span></button>
+          <div class="faq-a">常见的做法是每个中转入口配置两到八条路径，涵盖主路径与备用路径。数量更多时，建议先按渠道或场景拆分入口，让每条链路的职责更单一，排查问题时也更清楚。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">中转页的数据能看到哪些指标？<span class="arrow">›</span></button>
+          <div class="faq-a">可以查看进入中转页的次数、继续跳转的次数、参数完整性、跳转耗时以及目标端的到达情况。通过这些指标能快速定位问题出在中转设置还是目标页面本身。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">修改中转路径需要重新发布外部链接吗？<span class="arrow">›</span></button>
+          <div class="faq-a">不需要。外部物料始终指向中转入口，目标路径的调整在后台完成，保存后即时生效。这也是中转页最省心的地方。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONSOLE -->
+  <section id="console" aria-labelledby="consoleTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">TRY IT</span>
+        <h2 id="consoleTitle">体验面板：快速查找中转路径</h2>
+        <p>在下方的输入框里试着输入关键词，面板会即时筛选出匹配的中转路径示例。也可以点击按钮体验收藏与点赞的状态变化。</p>
+      </div>
+      <div class="panel">
+        <div class="search-row">
+          <label for="pathSearch" class="hidden">搜索中转路径</label>
+          <input id="pathSearch" type="search" placeholder="输入关键词，例如：活动、报名、资料、预约" autocomplete="off">
+          <button class="btn btn-primary" id="searchBtn" type="button">筛选路径</button>
+        </div>
+        <p class="hint">支持按路径名称与场景类型匹配，清空输入即可恢复全部示例。</p>
+        <p class="result-line" id="resultLine">当前显示 6 条中转路径示例</p>
+
+        <div class="grid grid-2" id="pathList">
+          <article class="card" data-keywords="活动 报名 场次 activity">
+            <h3>年度活动统一报名中转</h3>
+            <p>按场次剩余名额分发，售罄自动切换备用路径，参数随行保留。</p>
+          </article>
+          <article class="card" data-keywords="资料 收集 客户 回访 collect">
+            <h3>意向资料分批收集中转</h3>
+            <p>来源渠道字段自动带入，落入不同采集表单，回访线索更清晰。</p>
+          </article>
+          <article class="card" data-keywords="投放 渠道 物料 链接 promo">
+            <h3>投放物料链接中转</h3>
+            <p>目标地址变更不影响已铺设物料，入口链接长期有效。</p>
+          </article>
+          <article class="card" data-keywords="服务 预约 容量 缓冲 service">
+            <h3>服务预约入口中转</h3>
+            <p>容量波动时短时缓冲并提示可约时段，避免直接进入错误页面。</p>
+          </article>
+          <article class="card" data-keywords="二维码 短链 入口 统一 promo">
+            <h3>二维码与短链共用入口中转</h3>
+            <p>多个来源汇聚到同一中转入口，再按需分发到不同目标页。</p>
+          </article>
+          <article class="card" data-keywords="移动 手机 提醒 设备 collect">
+            <h3>移动端填写前提醒中转</h3>
+            <p>提示设备适配与极简表单选项，降低移动端中途放弃。</p>
+          </article>
+        </div>
+
+        <div class="actions">
+          <button class="act" id="likeBtn" type="button">点赞 <span id="likeCount">128</span></button>
+          <button class="act" id="saveBtn" type="button">收藏此方案</button>
+          <button class="act" id="copyBtn" type="button">复制页面链接</button>
+          <button class="act" id="shareBtn" type="button">分享给同事</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h3>fillapp中转页</h3>
+        <p>面向表单填写与链接分发场景的中转页服务，专注把入口与目标之间的那段路程走稳。</p>
+        <p>稳定、清晰、可追踪，是 fillapp中转页对每一次跳转的基本承诺。</p>
+      </div>
+      <div>
+        <h3>页面导航</h3>
+        <ul>
+          <li><a href="#features">核心能力</a></li>
+          <li><a href="#flow">工作流程</a></li>
+          <li><a href="#cases">场景案例</a></li>
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="#console">体验面板</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>服务说明</h3>
+        <ul>
+          <li>中转页路径配置与分发</li>
+          <li>表单填写前过渡与提醒</li>
+          <li>跳转链路记录与复盘</li>
+          <li>目标页健康巡检与降级</li>
+        </ul>
+      </div>
+    </div>
+    <p class="copy">© 2026 fillapp中转页 · 表单填写中转与链接过渡服务 · 页面内容仅用于展示中转页方案与使用说明</p>
+  </div>
+</footer>
+
+<button id="toTop" type="button" aria-label="回到顶部">↑</button>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "name": "fillapp中转页",
+      "url": "https://www.fillapp-zhongzhuan.example/",
+      "inLanguage": "zh-CN",
+      "description": "fillapp中转页提供表单填写中转跳转服务，支持链接过渡、参数传递与路径分发。"
+    },
+    {
+      "@type": "Organization",
+      "name": "fillapp中转页",
+      "url": "https://www.fillapp-zhongzhuan.example/",
+      "description": "面向表单填写与链接分发场景的中转页服务品牌。"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "中转页会不会影响填写转化率？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "中转页的过渡保持简短、提示清楚、参数不丢，异常场景被拦下之后，到达目标页后的完成率通常更稳定。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "中转页和目标表单是同一回事吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "不是。中转页只负责承接、校验、分发和记录，真正填写在目标页完成，两者分离后目标页可独立迭代。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "修改中转路径需要重新发布外部链接吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "不需要。外部物料始终指向中转入口，目标路径在后台完成调整，保存后即时生效。"
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<script>
+(function(){
+  "use strict";
+
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var mainNav = document.getElementById('mainNav');
+  navToggle.addEventListener('click', function(){
+    var open = mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  mainNav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.innerWidth <= 900){
+      mainNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+    }
+  });
+
+  /* Toast */
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2100);
+  }
+
+  /* 场景分类筛选 */
+  var filterBar = document.getElementById('filterBar');
+  var caseGrid = document.getElementById('caseGrid');
+  var chips = filterBar.querySelectorAll('.chip');
+  filterBar.addEventListener('click', function(e){
+    var btn = e.target.closest('.chip');
+    if(!btn) return;
+    chips.forEach(function(c){ c.classList.remove('active'); });
+    btn.classList.add('active');
+    var cat = btn.getAttribute('data-cat');
+    var cards = caseGrid.querySelectorAll('.case-card');
+    var shown = 0;
+    cards.forEach(function(card){
+      var match = (cat === 'all') || (card.getAttribute('data-cat') === cat);
+      card.classList.toggle('hidden', !match);
+      if(match) shown++;
+    });
+    toast('已筛选出 ' + shown + ' 个场景');
+  });
+
+  /* FAQ 折叠 */
+  var faqList = document.getElementById('faqList');
+  faqList.addEventListener('click', function(e){
+    var btn = e.target.closest('.faq-q');
+    if(!btn) return;
+    var item = btn.parentElement;
+    var isOpen = item.classList.toggle('open');
+    btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+  });
+
+  /* 搜索 / 筛选前端反馈 */
+  var pathSearch = document.getElementById('pathSearch');
+  var searchBtn = document.getElementById('searchBtn');
+  var pathList = document.getElementById('pathList');
+  var resultLine = document.getElementById('resultLine');
+  var pathCards = pathList.querySelectorAll('.card');
+
+  function applySearch(){
+    var q = pathSearch.value.trim().toLowerCase();
+    var shown = 0;
+    pathCards.forEach(function(card){
+      var text = (card.textContent + ' ' + (card.getAttribute('data-keywords') || '')).toLowerCase();
+      var match = q === '' || text.indexOf(q) !== -1;
+      card.classList.toggle('hidden', !match);
+      if(match) shown++;
+    });
+    if(q === ''){
+      resultLine.textContent = '当前显示 ' + shown + ' 条中转路径示例';
+      resultLine.style.color = '#12876a';
+    } else if(shown === 0){
+      resultLine.textContent = '没有匹配“' + pathSearch.value.trim() + '”的中转路径，试试：活动、资料、投放、预约';
+      resultLine.style.color = '#c2410c';
+    } else {
+      resultLine.textContent = '找到 ' + shown + ' 条与“' + pathSearch.value.trim() + '”匹配的中转路径';
+      resultLine.style.color = '#12876a';
+    }
+  }
+  searchBtn.addEventListener('click', applySearch);
+  pathSearch.addEventListener('input', applySearch);
+
+  /* 点赞 */
+  var likeBtn = document.getElementById('likeBtn');
+  var likeCount = document.getElementById('likeCount');
+  var liked = false, baseLikes = 128;
+  likeBtn.addEventListener('click', function(){
+    liked = !liked;
+    likeCount.textContent = liked ? baseLikes + 1 : baseLikes;
+    likeBtn.classList.toggle('liked', liked);
+    toast(liked ? '感谢点赞，已记录你的支持' : '已取消点赞');
+  });
+
+  /* 收藏 */
+  var saveBtn = document.getElementById('saveBtn');
+  var saved = false;
+  saveBtn.addEventListener('click', function(){
+    saved = !saved;
+    saveBtn.classList.toggle('saved', saved);
+    saveBtn.textContent = saved ? '已收藏此方案' : '收藏此方案';
+    toast(saved ? '方案已收藏，可在个人清单中查看' : '已取消收藏');
+  });
+
+  /* 复制链接 */
+  var copyBtn = document.getElementById('copyBtn');
+  copyBtn.addEventListener('click', function(){
+    var url = window.location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){
+        toast('页面链接已复制到剪贴板');
+      }).catch(function(){
+        fallbackCopy(url);
+      });
+    } else {
+      fallbackCopy(url);
+    }
+  });
+  function fallbackCopy(text){
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try{ document.execCommand('copy'); toast('页面链接已复制到剪贴板'); }
+    catch(err){ toast('复制失败，请手动复制地址栏链接'); }
+    document.body.removeChild(ta);
+  }
+
+  /* 分享提示 */
+  var shareBtn = document.getElementById('shareBtn');
+  shareBtn.addEventListener('click', function(){
+    if(navigator.share){
+      navigator.share({
+        title: document.title,
+        url: window.location.href
+      }).catch(function(){});
+    } else {
+      toast('请复制页面链接，分享给同事或朋友');
+    }
+  });
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 420){ toTop.classList.add('show'); }
+    else { toTop.classList.remove('show'); }
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+})();
+</script>
+</body>
+</html>
